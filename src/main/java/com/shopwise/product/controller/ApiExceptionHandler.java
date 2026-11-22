@@ -1,4 +1,4 @@
-package com.shopwise.product.api;
+package com.shopwise.product.controller;
 import com.shopwise.product.service.*;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;

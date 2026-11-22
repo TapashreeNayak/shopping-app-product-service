@@ -1,5 +1,5 @@
-package com.shopwise.product.api;
-import com.shopwise.product.api.dto.*;
+package com.shopwise.product.controller;
+import com.shopwise.product.dto.*;
 import com.shopwise.product.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -13,6 +13,7 @@ public class ProductController {
  private final ProductService service;
 
  public ProductController(ProductService service){
+
      this.service=service;
  }
  @GetMapping

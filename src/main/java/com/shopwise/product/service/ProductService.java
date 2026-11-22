@@ -1,6 +1,8 @@
 package com.shopwise.product.service;
-import com.shopwise.product.api.dto.*;
+import com.shopwise.product.controller.*;
 import com.shopwise.product.domain.Product;
+import com.shopwise.product.dto.ProductRequest;
+import com.shopwise.product.dto.ProductResponse;
 import com.shopwise.product.repository.ProductRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -14,7 +16,7 @@ public class ProductService {
  public ProductService(ProductRepository repository){this.repository=repository;}
 
  @Transactional(readOnly=true)
- public List<ProductResponse> findProducts(String category,String search){
+ public List<ProductResponse> findProducts(String category, String search){
   return repository.searchActive(normalize(category),normalize(search)).stream().map(ProductResponse::from).toList();
  }
 

@@ -1,4 +1,4 @@
-package com.shopwise.product.api.dto;
+package com.shopwise.product.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
