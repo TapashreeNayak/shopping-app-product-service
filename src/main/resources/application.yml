@@ -30,6 +30,12 @@ spring:
     enabled: false
     locations: classpath:db/migration
     baseline-on-migrate: true
+  # Keycloak JWT validation
+  security:
+    oauth2:
+        resourceserver:
+          jwt:
+            issuer-uri: http://localhost:8180/realms/shopwise
 management:
   endpoints:
     web:
@@ -39,16 +45,33 @@ management:
     health:
       probes:
         enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      otlp:
+        enabled: false
+  opentelemetry:
+      tracing:
+        export:
+          otlp:
+            enabled: false
+  otlp:
+    metrics:
+      export:
+        enabled: false
 logging:
   level:
     com.shopwise.product: INFO
     org.hibernate.SQL: INFO
+  pattern:
+    correlation: "[${spring.application.name:application},%X{traceId:-},%X{spanId:-}] "
 
 
 eureka:
   client:
     service-url:
-       defaultZone=http: //localhost:8761/eureka-server
+      defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
   instance:
